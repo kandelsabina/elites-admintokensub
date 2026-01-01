@@ -1,5 +1,6 @@
-import SubscriptionManager from "./components/SubscriptionManager";
+
+import LoginPage from "./login/page";
 
 export default function Page() {
-  return <SubscriptionManager />;
+  return <LoginPage/>;
 }

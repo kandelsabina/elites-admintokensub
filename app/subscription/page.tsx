@@ -12,7 +12,6 @@ type Token = {
   createdAt?: string; 
 };
 
-// Added type for the Subscriber data
 type SubscriberDetail = {
   plan: string;
   email: string;
@@ -62,12 +61,12 @@ export default function SubscriptionManager() {
     }
   }
 
-  // New function to fetch subscriber detail when viewing an active token
+ 
   async function handleView(token: Token) {
     setModalToken(token);
     setSubscriberDetail(null);
     
-    // Only fetch if the token is actually active
+  
     if (token.isActive) {
       setModalLoading(true);
       try {
@@ -88,6 +87,16 @@ export default function SubscriptionManager() {
       }
     }
   }
+  function handleLogout() {
+  // clear auth data
+  localStorage.removeItem("accessToken");
+  localStorage.removeItem("refreshToken");
+  localStorage.removeItem("user");
+
+  // redirect to login
+  window.location.href = "/login";
+}
+
 
   async function submitAddSubscriber(e: React.FormEvent) {
     e.preventDefault();
@@ -235,6 +244,13 @@ export default function SubscriptionManager() {
               </>
             )}
           </button>
+        <button
+  onClick={handleLogout}
+  className="px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded-md"
+>
+  Logout
+</button>
+
         </div>
       </header>
 
